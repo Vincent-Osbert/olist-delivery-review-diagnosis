@@ -1,0 +1,226 @@
+{
+  "metrics": {
+    "worst_month": {
+      "value": "2018-03",
+      "unit": "month",
+      "definition": "Purchase month with the lowest average review",
+      "source": "reports/results/01_monthly_satisfaction.csv"
+    },
+    "worst_month_avg_review": {
+      "value": 3.812608,
+      "unit": "score 1-5",
+      "definition": "Average review in the worst month",
+      "source": "reports/results/01_monthly_satisfaction.csv"
+    },
+    "worst_month_late_rate": {
+      "value": 0.213623,
+      "unit": "ratio",
+      "definition": "Late delivery rate in the worst month",
+      "source": "reports/results/01_monthly_satisfaction.csv"
+    },
+    "baseline_avg_review": {
+      "value": 4.251649,
+      "unit": "score 1-5",
+      "definition": "Average review, May-Oct 2017 purchases",
+      "source": "reports/results/02_review_drop_decomposition.csv"
+    },
+    "drop_avg_review": {
+      "value": 3.845485,
+      "unit": "score 1-5",
+      "definition": "Average review, Feb-Mar 2018 purchases",
+      "source": "reports/results/02_review_drop_decomposition.csv"
+    },
+    "review_change": {
+      "value": -0.406164,
+      "unit": "score points",
+      "definition": "Drop average review minus baseline average review",
+      "source": "reports/results/02_review_drop_decomposition.csv"
+    },
+    "mix_effect_share": {
+      "value": 0.627829,
+      "unit": "ratio",
+      "definition": "mix_effect / total review change",
+      "source": "reports/results/02_review_drop_decomposition.csv"
+    },
+    "on_time_within_effect_share": {
+      "value": 0.216801,
+      "unit": "ratio",
+      "definition": "on_time_within_effect / total review change",
+      "source": "reports/results/02_review_drop_decomposition.csv"
+    },
+    "late_within_effect_share": {
+      "value": 0.15537,
+      "unit": "ratio",
+      "definition": "late_within_effect / total review change",
+      "source": "reports/results/02_review_drop_decomposition.csv"
+    },
+    "review_on_time_baseline": {
+      "value": 4.314115,
+      "unit": "score 1-5",
+      "definition": "Average review of on-time orders, baseline",
+      "source": "reports/results/02_review_drop_decomposition.csv"
+    },
+    "review_late_drop": {
+      "value": 2.22467,
+      "unit": "score 1-5",
+      "definition": "Average review of late orders, Feb-Mar 2018",
+      "source": "reports/results/02_review_drop_decomposition.csv"
+    },
+    "baseline_late_rate": {
+      "value": 0.041672,
+      "unit": "ratio",
+      "definition": "Late delivery rate, baseline period",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "baseline_median_transit_days": {
+      "value": 7.070619,
+      "unit": "days",
+      "definition": "Median carrier transit, baseline",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "baseline_median_promised_days": {
+      "value": 22.666516,
+      "unit": "days",
+      "definition": "Median promised delivery time, baseline",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "baseline_seller_late_share_of_late": {
+      "value": 0.305242,
+      "unit": "ratio",
+      "definition": "Late orders where the seller missed the handover limit, baseline",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "drop_late_rate": {
+      "value": 0.187638,
+      "unit": "ratio",
+      "definition": "Late delivery rate, drop period",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "drop_median_transit_days": {
+      "value": 10.618038,
+      "unit": "days",
+      "definition": "Median carrier transit, drop",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "drop_median_promised_days": {
+      "value": 22.697037,
+      "unit": "days",
+      "definition": "Median promised delivery time, drop",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "drop_seller_late_share_of_late": {
+      "value": 0.178852,
+      "unit": "ratio",
+      "definition": "Late orders where the seller missed the handover limit, drop",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "recovery_late_rate": {
+      "value": 0.049459,
+      "unit": "ratio",
+      "definition": "Late delivery rate, recovery period",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "recovery_median_transit_days": {
+      "value": 6.139062,
+      "unit": "days",
+      "definition": "Median carrier transit, recovery",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "recovery_median_promised_days": {
+      "value": 22.592743,
+      "unit": "days",
+      "definition": "Median promised delivery time, recovery",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "recovery_seller_late_share_of_late": {
+      "value": 0.278997,
+      "unit": "ratio",
+      "definition": "Late orders where the seller missed the handover limit, recovery",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "top3_states": {
+      "value": "RJ, SP, MG",
+      "unit": "states",
+      "definition": "States with the most extra late orders",
+      "source": "reports/results/04_state_late_rate.csv"
+    },
+    "top3_states_share_of_extra_late": {
+      "value": 0.607609,
+      "unit": "ratio",
+      "definition": "Share of extra late orders in the top 3 states",
+      "source": "reports/results/04_state_late_rate.csv"
+    },
+    "rj_late_rate_drop": {
+      "value": 0.364314,
+      "unit": "ratio",
+      "definition": "Late rate for Rio de Janeiro customers, Feb-Mar 2018",
+      "source": "reports/results/04_state_late_rate.csv"
+    },
+    "rj_late_rate_baseline": {
+      "value": 0.049468,
+      "unit": "ratio",
+      "definition": "Late rate for Rio de Janeiro customers, baseline",
+      "source": "reports/results/04_state_late_rate.csv"
+    },
+    "buffer_3d_late_rate": {
+      "value": 0.138147,
+      "unit": "ratio",
+      "definition": "Simulated late rate with a 3-day promise buffer",
+      "source": "reports/results/05_promise_buffer_simulation.csv"
+    },
+    "buffer_3d_implied_review": {
+      "value": 3.939886,
+      "unit": "score 1-5",
+      "definition": "Implied average review with a 3-day buffer",
+      "source": "reports/results/05_promise_buffer_simulation.csv"
+    },
+    "buffer_7d_late_rate": {
+      "value": 0.094409,
+      "unit": "ratio",
+      "definition": "Simulated late rate with a 7-day promise buffer",
+      "source": "reports/results/05_promise_buffer_simulation.csv"
+    },
+    "buffer_7d_implied_review": {
+      "value": 4.026932,
+      "unit": "score 1-5",
+      "definition": "Implied average review with a 7-day buffer",
+      "source": "reports/results/05_promise_buffer_simulation.csv"
+    },
+    "repeat_rate_first_on_time": {
+      "value": 0.033694,
+      "unit": "ratio",
+      "definition": "365-day repeat rate after an on-time first order",
+      "source": "reports/results/06_repeat_after_first_order.csv"
+    },
+    "repeat_rate_first_late": {
+      "value": 0.024581,
+      "unit": "ratio",
+      "definition": "365-day repeat rate after a late first order",
+      "source": "reports/results/06_repeat_after_first_order.csv"
+    },
+    "repeat_first_late_customers": {
+      "value": 895,
+      "unit": "customers",
+      "definition": "Cohort customers whose first order was late",
+      "source": "reports/results/06_repeat_after_first_order.csv"
+    },
+    "repeat_rate_diff": {
+      "value": 0.009113,
+      "unit": "ratio",
+      "definition": "On-time minus late repeat rate",
+      "source": "reports/results/06_repeat_after_first_order.csv"
+    },
+    "repeat_rate_diff_ci95_low": {
+      "value": -0.001328,
+      "unit": "ratio",
+      "definition": "Lower bound, normal-approximation 95% CI",
+      "source": "reports/results/06_repeat_after_first_order.csv"
+    },
+    "repeat_rate_diff_ci95_high": {
+      "value": 0.019554,
+      "unit": "ratio",
+      "definition": "Upper bound, normal-approximation 95% CI",
+      "source": "reports/results/06_repeat_after_first_order.csv"
+    }
+  }
+}

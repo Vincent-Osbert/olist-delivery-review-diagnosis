@@ -1,0 +1,20 @@
+# Raw data: CC BY-NC-SA 4.0, download with scripts/download_data.ps1
+data/raw/
+# DuckDB database is rebuilt from data/raw by run_analysis.py
+*.duckdb
+*.duckdb.wal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.idea/
+desktop.ini
+Thumbs.db
+*.log
+HANDOFF.md
