@@ -18,3 +18,5 @@ desktop.ini
 Thumbs.db
 *.log
 HANDOFF.md
+data/powerbi/
+docs/PANDUAN_POWERBI.md
