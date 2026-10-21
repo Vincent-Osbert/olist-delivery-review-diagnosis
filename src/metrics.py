@@ -83,18 +83,37 @@ def compute_key_metrics(results: Results) -> dict[str, Any]:
         m[f"{name}_share"] = _metric(float(decomposition[name]) / total, "ratio", f"{name} / total review change", s2)
     m["review_on_time_baseline"] = _metric(float(decomposition["ro0"]), "score 1-5", "Average review of on-time orders, baseline", s2)
     m["review_late_drop"] = _metric(float(decomposition["rl1"]), "score 1-5", "Average review of late orders, Feb-Mar 2018", s2)
+    m["review_late_baseline"] = _metric(float(decomposition["rl0"]), "score 1-5", "Average review of late orders, baseline", s2)
+    m["review_on_time_drop"] = _metric(float(decomposition["ro1"]), "score 1-5", "Average review of on-time orders, Feb-Mar 2018", s2)
+    gap = monthly["avg_review_on_time"] - monthly["avg_review_late"]
+    m["monthly_review_gap_min"] = _metric(float(gap.min()), "score points", "Smallest monthly gap: on-time minus late average review", s1)
+    m["monthly_review_gap_max"] = _metric(float(gap.max()), "score points", "Largest monthly gap: on-time minus late average review", s1)
+    m["months_late_rated_lower"] = _metric(int((gap > 0).sum()), "months", "Months where late orders have a lower average review", s1)
+    nov = monthly.loc[monthly["purchase_month"].astype(str).str.startswith("2017-11")].iloc[0]
+    m["nov_2017_seller_late_rate"] = _metric(float(nov["seller_late_rate"]), "ratio", "Seller late-handover rate, Nov 2017 purchases", s1)
     for period in ("baseline", "drop", "recovery"):
         row = source.loc[period]
         m[f"{period}_late_rate"] = _metric(float(row["late_rate"]), "ratio", f"Late delivery rate, {period} period", s3)
         m[f"{period}_median_transit_days"] = _metric(float(row["median_transit_days"]), "days", f"Median carrier transit, {period}", s3)
         m[f"{period}_median_promised_days"] = _metric(float(row["median_promised_days"]), "days", f"Median promised delivery time, {period}", s3)
+        m[f"{period}_seller_late_rate"] = _metric(float(row["seller_late_rate"]), "ratio", f"Orders handed to the carrier after the seller's limit, {period}", s3)
+        m[f"{period}_p90_transit_days"] = _metric(float(row["p90_transit_days"]), "days", f"90th percentile carrier transit, {period}", s3)
+        m[f"{period}_median_days_late"] = _metric(float(row["median_days_late"]), "days", f"Median days late among late orders, {period}", s3)
         m[f"{period}_seller_late_share_of_late"] = _metric(
             float(row["seller_late_share_of_late"]), "ratio", f"Late orders where the seller missed the handover limit, {period}", s3)
+    seller_rise = float(source.loc["drop", "seller_late_rate"] - source.loc["baseline", "seller_late_rate"])
+    late_rise = float(source.loc["drop", "late_rate"] - source.loc["baseline", "late_rate"])
+    m["seller_rise_max_share_of_late_rise"] = _metric(seller_rise / late_rise, "ratio",
+        "Upper bound: rise in seller late-handover rate / rise in late rate (if every extra seller delay became a late order)", s3)
     m["top3_states"] = _metric(", ".join(top3["customer_state"]), "states", "States with the most extra late orders", s4)
     m["top3_states_share_of_extra_late"] = _metric(float(top3["share_of_extra_late"].sum()), "ratio",
-                                                   "Share of extra late orders in the top 3 states", s4)
+                                                   "Share of extra late orders (net, all states) in the top 3 states", s4)
     m["rj_late_rate_drop"] = _metric(float(states.set_index("customer_state").loc["RJ", "drop_late_rate"]), "ratio",
                                      "Late rate for Rio de Janeiro customers, Feb-Mar 2018", s4)
+    rj = states.set_index("customer_state").loc["RJ"]
+    m["rj_share_of_extra_late"] = _metric(float(rj["share_of_extra_late"]), "ratio", "Rio de Janeiro share of extra late orders (all states)", s4)
+    m["rj_median_transit_baseline"] = _metric(float(rj["base_median_transit"]), "days", "Median transit to RJ, baseline", s4)
+    m["rj_median_transit_drop"] = _metric(float(rj["drop_median_transit"]), "days", "Median transit to RJ, Feb-Mar 2018", s4)
     m["rj_late_rate_baseline"] = _metric(float(states.set_index("customer_state").loc["RJ", "base_late_rate"]), "ratio",
                                          "Late rate for Rio de Janeiro customers, baseline", s4)
     for k in (3, 7):

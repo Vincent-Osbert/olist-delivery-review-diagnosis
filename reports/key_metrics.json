@@ -66,6 +66,42 @@
       "definition": "Average review of late orders, Feb-Mar 2018",
       "source": "reports/results/02_review_drop_decomposition.csv"
     },
+    "review_late_baseline": {
+      "value": 2.782241,
+      "unit": "score 1-5",
+      "definition": "Average review of late orders, baseline",
+      "source": "reports/results/02_review_drop_decomposition.csv"
+    },
+    "review_on_time_drop": {
+      "value": 4.21482,
+      "unit": "score 1-5",
+      "definition": "Average review of on-time orders, Feb-Mar 2018",
+      "source": "reports/results/02_review_drop_decomposition.csv"
+    },
+    "monthly_review_gap_min": {
+      "value": 0.844082,
+      "unit": "score points",
+      "definition": "Smallest monthly gap: on-time minus late average review",
+      "source": "reports/results/01_monthly_satisfaction.csv"
+    },
+    "monthly_review_gap_max": {
+      "value": 2.359337,
+      "unit": "score points",
+      "definition": "Largest monthly gap: on-time minus late average review",
+      "source": "reports/results/01_monthly_satisfaction.csv"
+    },
+    "months_late_rated_lower": {
+      "value": 20,
+      "unit": "months",
+      "definition": "Months where late orders have a lower average review",
+      "source": "reports/results/01_monthly_satisfaction.csv"
+    },
+    "nov_2017_seller_late_rate": {
+      "value": 0.128705,
+      "unit": "ratio",
+      "definition": "Seller late-handover rate, Nov 2017 purchases",
+      "source": "reports/results/01_monthly_satisfaction.csv"
+    },
     "baseline_late_rate": {
       "value": 0.041672,
       "unit": "ratio",
@@ -82,6 +118,24 @@
       "value": 22.666516,
       "unit": "days",
       "definition": "Median promised delivery time, baseline",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "baseline_seller_late_rate": {
+      "value": 0.074705,
+      "unit": "ratio",
+      "definition": "Orders handed to the carrier after the seller's limit, baseline",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "baseline_p90_transit_days": {
+      "value": 15.085602,
+      "unit": "days",
+      "definition": "90th percentile carrier transit, baseline",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "baseline_median_days_late": {
+      "value": 5.621499,
+      "unit": "days",
+      "definition": "Median days late among late orders, baseline",
       "source": "reports/results/03_delay_source.csv"
     },
     "baseline_seller_late_share_of_late": {
@@ -108,6 +162,24 @@
       "definition": "Median promised delivery time, drop",
       "source": "reports/results/03_delay_source.csv"
     },
+    "drop_seller_late_rate": {
+      "value": 0.103113,
+      "unit": "ratio",
+      "definition": "Orders handed to the carrier after the seller's limit, drop",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "drop_p90_transit_days": {
+      "value": 27.705815,
+      "unit": "days",
+      "definition": "90th percentile carrier transit, drop",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "drop_median_days_late": {
+      "value": 7.022911,
+      "unit": "days",
+      "definition": "Median days late among late orders, drop",
+      "source": "reports/results/03_delay_source.csv"
+    },
     "drop_seller_late_share_of_late": {
       "value": 0.178852,
       "unit": "ratio",
@@ -132,10 +204,34 @@
       "definition": "Median promised delivery time, recovery",
       "source": "reports/results/03_delay_source.csv"
     },
+    "recovery_seller_late_rate": {
+      "value": 0.070158,
+      "unit": "ratio",
+      "definition": "Orders handed to the carrier after the seller's limit, recovery",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "recovery_p90_transit_days": {
+      "value": 15.220562,
+      "unit": "days",
+      "definition": "90th percentile carrier transit, recovery",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "recovery_median_days_late": {
+      "value": 4.847564,
+      "unit": "days",
+      "definition": "Median days late among late orders, recovery",
+      "source": "reports/results/03_delay_source.csv"
+    },
     "recovery_seller_late_share_of_late": {
       "value": 0.278997,
       "unit": "ratio",
       "definition": "Late orders where the seller missed the handover limit, recovery",
+      "source": "reports/results/03_delay_source.csv"
+    },
+    "seller_rise_max_share_of_late_rise": {
+      "value": 0.194619,
+      "unit": "ratio",
+      "definition": "Upper bound: rise in seller late-handover rate / rise in late rate (if every extra seller delay became a late order)",
       "source": "reports/results/03_delay_source.csv"
     },
     "top3_states": {
@@ -145,15 +241,33 @@
       "source": "reports/results/04_state_late_rate.csv"
     },
     "top3_states_share_of_extra_late": {
-      "value": 0.607609,
+      "value": 0.58927,
       "unit": "ratio",
-      "definition": "Share of extra late orders in the top 3 states",
+      "definition": "Share of extra late orders (net, all states) in the top 3 states",
       "source": "reports/results/04_state_late_rate.csv"
     },
     "rj_late_rate_drop": {
       "value": 0.364314,
       "unit": "ratio",
       "definition": "Late rate for Rio de Janeiro customers, Feb-Mar 2018",
+      "source": "reports/results/04_state_late_rate.csv"
+    },
+    "rj_share_of_extra_late": {
+      "value": 0.275427,
+      "unit": "ratio",
+      "definition": "Rio de Janeiro share of extra late orders (all states)",
+      "source": "reports/results/04_state_late_rate.csv"
+    },
+    "rj_median_transit_baseline": {
+      "value": 8.019201,
+      "unit": "days",
+      "definition": "Median transit to RJ, baseline",
+      "source": "reports/results/04_state_late_rate.csv"
+    },
+    "rj_median_transit_drop": {
+      "value": 16.052789,
+      "unit": "days",
+      "definition": "Median transit to RJ, Feb-Mar 2018",
       "source": "reports/results/04_state_late_rate.csv"
     },
     "rj_late_rate_baseline": {

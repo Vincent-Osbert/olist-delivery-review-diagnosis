@@ -11,7 +11,7 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
-from matplotlib.ticker import PercentFormatter  # noqa: E402
+from matplotlib.ticker import MultipleLocator, PercentFormatter  # noqa: E402
 
 from src.config import FIGURES_DIR  # noqa: E402
 
@@ -44,15 +44,16 @@ def plot_review_vs_late(results: Results) -> plt.Figure:
     drop = [i for i, m in enumerate(pd.to_datetime(monthly["purchase_month"])) if m in (pd.Timestamp("2018-02-01"), pd.Timestamp("2018-03-01"))]
     ax.axvspan(min(drop) - 0.5, max(drop) + 0.5, color=DROP_SHADE, zorder=0)
     ax.bar(x, monthly["late_rate"], color=MUTED, label="Late delivery rate (left)")
+    ax.yaxis.set_major_locator(MultipleLocator(0.05))
     ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
     ax.set_ylabel("Orders delivered late")
     ax2 = ax.twinx()
     ax2.plot(x, monthly["avg_review"], color=ACCENT, marker="o", linewidth=2, label="Average review (right)")
     ax2.set_ylim(3.6, 4.5)
-    ax2.set_ylabel("Average review (1-5)")
+    ax2.set_ylabel("Average review (axis starts at 3.6)")
     ax2.spines["top"].set_visible(False)
     ax.set_xticks(list(x), monthly["label"], rotation=45, ha="right")
-    ax.set_title("Reviews fell exactly when late deliveries spiked (Feb-Mar 2018 shaded)")
+    ax.set_title("Reviews fell when late deliveries spiked (Feb-Mar 2018 shaded)")
     handles = ax.get_legend_handles_labels()[0] + ax2.get_legend_handles_labels()[0]
     ax.legend(handles, [h.get_label() for h in handles], loc="upper left", frameon=False)
     fig.tight_layout()
@@ -90,7 +91,7 @@ def plot_delay_source(results: Results) -> plt.Figure:
     panels = [
         ("median_transit_days", "Median carrier transit (days)", "{:.1f}"),
         ("median_promised_days", "Median promised delivery (days)", "{:.1f}"),
-        ("seller_late_share_of_late", "Late orders caused by late seller handover", "{:.0%}"),
+        ("seller_late_rate", "Orders the seller handed over late", "{:.1%}"),
     ]
     for ax, (column, title, fmt) in zip(axes, panels):
         colors = [MUTED, ACCENT, MUTED]
@@ -100,7 +101,7 @@ def plot_delay_source(results: Results) -> plt.Figure:
         ax.set_title(title, fontsize=10)
         ax.set_yticks([])
         ax.spines["left"].set_visible(False)
-    fig.suptitle("Carriers slowed down; promises and sellers did not change much", fontweight="bold")
+    fig.suptitle("Transit time jumped, the promise did not move; seller delays explain at most a fifth", fontweight="bold")
     fig.tight_layout()
     return fig
 
@@ -115,7 +116,7 @@ def plot_states(results: Results, top_n: int = 10) -> plt.Figure:
         ax.text(bar.get_width() + 5, bar.get_y() + bar.get_height() / 2,
                 f"late {row['base_late_rate']:.0%} -> {row['drop_late_rate']:.0%}", va="center", fontsize=9)
     ax.set_xlabel("Extra late orders vs baseline rate (Feb-Mar 2018)")
-    ax.set_title(f"Three states hold {results['04_state_late_rate'].head(3)['share_of_extra_late'].sum():.0%} of the extra late orders")
+    ax.set_title(f"Three states hold {results['04_state_late_rate'].head(3)['share_of_extra_late'].sum():.0%} of the extra late orders nationwide")
     ax.set_xlim(0, states["extra_late_orders"].max() * 1.35)
     fig.tight_layout()
     return fig
