@@ -91,6 +91,10 @@ CTEs, window functions (`ROW_NUMBER`, `SUM() OVER ()`), `FILTER` aggregates, `ME
 | `sql/05_promise_buffer_simulation.sql` | What would a padded promise have changed? |
 | `sql/06_repeat_after_first_order.sql` | Do late first deliveries reduce repeat purchases? |
 
+## How I worked
+
+I built this project with an AI coding assistant (Claude Code), which wrote most of the code and prose under my direction. I chose the dataset and the business question. A separate AI review pass then challenged the claims, and the fixes are visible in the commit history. Every design decision and the reason for it is in [docs/DECISIONS.md](docs/DECISIONS.md), and every number in this README can be regenerated from the raw data with the commands below.
+
 ## How to run
 
 ```powershell
