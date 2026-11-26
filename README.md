@@ -2,6 +2,18 @@
 
 **A root-cause analysis in SQL (DuckDB) on Olist's public dataset of real, anonymized orders from a Brazilian e-commerce marketplace (96,203 delivered orders).**
 
+## Ringkasan untuk HR dan pembaca non-IT
+
+**Masalahnya.** Rating pelanggan sebuah marketplace di Brasil turun dari 4,25 ke 3,85. Apa penyebabnya, dan apa yang harus diperbaiki lebih dulu?
+
+**Yang saya kerjakan.** Menganalisis 96.203 order dengan SQL (DuckDB), memecah penurunan rating ke faktor-faktornya (dekomposisi Shapley), lalu menelusuri keterlambatan sampai ke kurir dan wilayah.
+
+**Hasilnya.** Naiknya order yang telat (4,2% ke 18,8%) menjelaskan 63% penurunan rating. Penyebab utamanya waktu transit kurir yang melambat, terutama di tiga negara bagian yang memegang 59% tambahan order telat. Rekomendasi: pantau transit mingguan per wilayah, buat janji waktu kirim dinamis, dan perbaiki tiga jalur itu lebih dulu.
+
+**Gunanya di perusahaan.** Ini pekerjaan harian data analyst: ketika KPI turun (penjualan, NPS, kredit macet), cari penyebabnya dengan SQL, ukur porsi tiap penyebab, dan beri rekomendasi yang bisa langsung dikerjakan.
+
+**Kemampuan yang terbukti.** SQL (CTE, window function) · analisis akar masalah KPI · dekomposisi metrik · rekomendasi bisnis.
+
 ## The question
 
 Olist's average review score held near 4.25 out of 5 through mid-2017. For orders placed in February and March 2018 it fell to 3.85, and March 2018 was the worst month in the data (3.81). Reviews feed seller ratings and marketplace trust, so operations needs to know: **what broke, where, and what should be fixed first?**
